@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+  <title><%= restaurant.name %></title>
+  <style>
+    body {
+        margin:10px;
+        padding: 10px;        
+        background: rgb(236, 236, 206);
+        font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+        font-size: large;
+    }
+
+    h1 {
+        display: flex;
+        justify-content: center; /* Centers horizontally */
+        align-items: center;    /* Centers vertically */
+        color: darkred;
+    }
+    .address{
+        display:flex; 
+        justify-content: center; 
+        align-items: center;
+    }
+    nav{
+        display: flex;
+        flex-direction: row;
+        gap: 15px;
+        justify-content: end;
+    }
+    .open{
+        color:rgb(65, 174, 65);
+        font-size: 22px;
+        font-weight: bold;
+    }
+    .closed{
+        color:red;
+        font-size: 22px;
+        font-weight: bold;
+    }
+  </style>
+</head>
+<%- include('./partials/nav') %>
+<body>
+  <h1>Welcome to <%= restaurant.name %></h1>
+  <p class="address">Address: <%= restaurant.address %></p>
+  <p class="address">Phone: <%= restaurant.phone %></p>
+  <p class=<%= restaurant.isOpen ? 'open' : 'closed' %>>Status = <%= restaurant.isOpen ? 'Open':'Closed' %></p>
+  <h2>Menu</h2>  
+  <ul>
+    <% restaurant.menu.forEach(item => { %>
+      <li>
+        <h3><%= item.name %> <%= item.rating === 5 ? '🌟' : '' %></h3>
+        <p>Rating: <%= item.rating %> stars</p>
+        <p>Price: $<%= item.price.toFixed(2) %></p>
+        <p>Category: <%= item.category %></p>
+        <p><%= item.details %></p>
+      </li>
+    <% }); %>
+  </ul>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+  <title>Menu</title>
+  <style>
+    body {
+      margin:10px;
+      padding: 10px;  
+      background: rgb(236, 236, 206);
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      font-size: large;
+    }
+     nav{
+        display: flex;
+        flex-direction: row;
+        gap: 15px;
+        justify-content: end;
+    }
+    h1 {
+        display: flex;
+        justify-content: center; /* Centers horizontally */
+        align-items: center;    /* Centers vertically */
+        color: darkred;
+    }
+  </style>
+</head>
+<%- include('./partials/nav') %>
+<body>
+  <h1>Full Menu</h1>
+  <h2>Main Dishes</h2>
+  <% menu.forEach(item => { %>
+    <ul>
+      <% if(item.category === 'mains') { %>      
+      <li>
+        <h3><%= item.name %> <%= item.rating === 5 ? '🌟' : '' %></h3>
+        <p><%= item.price.toFixed(2) %>,<%= item.rating %>,<%= item.details %></p>
+      </li>
+      <% } %>
+    </ul>
+  <% }) %>
+  <h2>Side Dishes</h2>
+  <% menu.forEach(item => { %>
+    <ul>
+      <% if(item.category === 'sides') { %>
+      <li>
+        <%= item.name %>, <%= item.price.toFixed(2) %>,<%= item.rating %>,<%= item.details %>
+      </li>
+      <% } %>
+    </ul>
+  <% }) %>
+  <h2>Desserts</h2>
+  <% menu.forEach(item => { %>
+    <ul>
+      <% if(item.category === 'desserts') { %>
+      <li>
+        <%= item.name %>, <%= item.price.toFixed(2) %>,<%= item.rating %>,<%= item.details %>
+      </li>
+      <% } %>
+    </ul>
+  <% }) %>
+</body>
+</html>
